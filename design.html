@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPATC School & College — Design System v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ========== BASE ========== */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-ivory: #FAFAF7;
+      --bg-cream: #F5F3EE;
+      --text-primary: #1E1E1E;
+      --text-secondary: #4A4A4A;
+      --text-tertiary: #6B7280;
+      --blue: #1B3A5C;
+      --blue-hover: #142D47;
+      --blue-light: #C8D5E3;
+      --gold: #C5A24D;
+      --gold-light: #F0E6C8;
+      --success: #1A7A4C;
+      --warning: #D4880F;
+      --error: #B91C1C;
+      --border-light: #E5E5E5;
+      --border-blue: #C8D5E3;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-primary);
+      background: var(--bg-white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    h1 { font-size: 2.25rem; font-weight: 700; color: var(--blue); }
+    h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary); }
+    h3 { font-size: 1.35rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary); }
+    h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-secondary); }
+
+    p { margin-bottom: 1rem; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--blue-hover); text-decoration: underline; }
+    code {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      background: var(--bg-cream);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      color: var(--blue);
+    }
+    pre {
+      background: #0F1F33;
+      color: #dce4ec;
+      padding: 20px 24px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+    hr { border: none; border-top: 1px solid var(--border-light); margin: 3rem 0; }
+
+    /* ========== LAYOUT ========== */
+    .page-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ========== HEADER ========== */
+    .doc-header {
+      background: var(--blue);
+      color: #fff;
+      padding: 48px 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+    .doc-header h1 { color: #fff; font-size: 2rem; margin-bottom: 0.5rem; }
+    .doc-header p { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .doc-header .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--blue);
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-top: 12px;
+    }
+
+    /* ========== SECTIONS ========== */
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .section:last-child { border-bottom: none; }
+    .section--alt { background: var(--bg-ivory); margin: 0 -24px; padding: 48px 24px; }
+
+    .section-number {
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ========== TABLES ========== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    th {
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-cream);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: var(--bg-ivory); }
+
+    /* ========== COLOR SWATCHES ========== */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 2rem;
+    }
+    .swatch {
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .swatch__color {
+      height: 64px;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 12px;
+    }
+    .swatch__color span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.85);
+      color: var(--text-primary);
+    }
+    .swatch__label {
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+    .swatch__label strong { display: block; font-size: 0.85rem; color: var(--text-primary); }
+    .swatch__label em { font-style: normal; color: var(--text-tertiary); font-size: 0.75rem; }
+
+    /* ========== TYPE SPECIMEN ========== */
+    .type-specimen {
+      margin-bottom: 2rem;
+      padding: 24px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+    }
+    .type-specimen__label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    /* ========== WIREFRAME ========== */
+    .wireframe {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ========== COMPONENT DEMO ========== */
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .btn-demo {
+      display: inline-block;
+      padding: 10px 24px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      text-decoration: none;
+    }
+    .btn-primary-demo {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .btn-primary-demo:hover { background: var(--blue-hover); transform: translateY(-1px); color: #fff; text-decoration: none; }
+    .btn-outline-demo {
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+    }
+    .btn-outline-demo:hover { background: var(--blue); color: #fff; text-decoration: none; }
+    .btn-secondary-demo {
+      background: var(--gold-light);
+      color: var(--blue);
+    }
+    .btn-secondary-demo:hover { background: var(--gold); color: #fff; text-decoration: none; }
+    .btn-ghost-demo {
+      background: transparent;
+      color: var(--blue);
+    }
+    .btn-ghost-demo:hover { background: var(--bg-cream); text-decoration: none; }
+
+    .card-demo {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      max-width: 320px;
+    }
+    .card-demo:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .card-demo__title {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .card-demo__text { font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 12px; }
+
+    .input-demo {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 1rem;
+    }
+    .input-demo:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(27,58,92,0.1);
+      outline: none;
+    }
+    .input-label-demo {
+      display: block;
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    /* ========== TICKER DEMO ========== */
+    .ticker-demo {
+      background: var(--blue);
+      color: #fff;
+      padding: 8px 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-bottom: 2px solid var(--gold);
+      overflow: hidden;
+      white-space: nowrap;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+    }
+    .ticker-demo__inner {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 20s linear infinite;
+    }
+    .ticker-demo:hover .ticker-demo__inner { animation-play-state: paused; }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ========== FOOTER DEMO ========== */
+    .footer-demo {
+      background: #0F1F33;
+      color: #C8D1DB;
+      padding: 32px 24px 16px;
+      border-radius: 8px;
+      border-top: 3px solid var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .footer-demo h4 { color: #fff; font-family: 'Source Serif 4', serif; font-size: 1rem; margin-bottom: 8px; }
+    .footer-demo a { color: #C8D1DB; }
+    .footer-demo a:hover { color: var(--gold); }
+    .footer-demo__bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 16px;
+      padding-top: 12px;
+      font-size: 0.8rem;
+      color: #8896A6;
+    }
+
+    /* ========== CHECKLIST ========== */
+    .checklist { list-style: none; padding: 0; }
+    .checklist li {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.9rem;
+    }
+    .checklist li::before {
+      content: '☐';
+      margin-right: 10px;
+      color: var(--text-tertiary);
+    }
+
+    /* ========== NOTE BOXES ========== */
+    .note {
+      padding: 16px 20px;
+      border-left: 4px solid;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .note--blue { border-color: var(--blue); background: rgba(27,58,92,0.04); }
+    .note--gold { border-color: var(--gold); background: rgba(197,162,77,0.06); }
+    .note--green { border-color: var(--success); background: rgba(26,122,76,0.04); }
+
+    /* ========== NAV DEMO ========== */
+    .nav-demo {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .nav-demo__brand {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .nav-demo__brand .logo-circle {
+      width: 36px;
+      height: 36px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .nav-demo__links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-demo__links li a {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+      transition: all 0.25s ease-out;
+    }
+    .nav-demo__links li a:hover,
+    .nav-demo__links li a.active {
+      color: var(--blue);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ========== STATS DEMO ========== */
+    .stats-demo {
+      background: var(--blue);
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .stats-demo__item {
+      text-align: center;
+      padding: 32px 16px;
+      color: #fff;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .stats-demo__item:last-child { border-right: none; }
+    .stats-demo__number {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 700;
+      font-size: 2.25rem;
+      display: block;
+    }
+    .stats-demo__label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      h1 { font-size: 1.5rem; }
+      h2 { font-size: 1.35rem; }
+      .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-demo { grid-template-columns: repeat(2, 1fr); }
+      .stats-demo__item:nth-child(2) { border-right: none; }
+      .nav-demo { flex-direction: column; gap: 12px; align-items: flex-start; }
+      .nav-demo__links { flex-wrap: wrap; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="doc-header">
+    <h1>BPATC School &amp; College</h1>
+    <p>Website Design System</p>
+    <p style="font-size:0.8rem; margin-top: 4px;">Bangladesh Public Administration Training Centre, Savar, Dhaka</p>
+    <p style="font-size:0.75rem;">EIIN: 108461 &nbsp;|&nbsp; College Code: 1953</p>
+    <span class="badge">v1.0 — July 2026</span>
+  </header>
+
+  <div class="page-wrapper">
+
+    <!-- ==================== 1. BRAND IDENTITY ==================== -->
+    <section class="section">
+      <span class="section-number">Section 01</span>
+      <h2>Brand Identity</h2>
+
+      <h3>Mission &amp; Vision</h3>
+      <table>
+        <tr><th style="width:120px;">Mission</th><td>"To Give Qualitative Education", "To Build Up Character", "To Develop Basic Human Skill."</td></tr>
+        <tr><th>Vision</th><td>"To Work For The Betterment Of The Nation As Well As Human Being."</td></tr>
+      </table>
+
+      <h3>Brand Personality</h3>
+      <table>
+        <tr><th>Attribute</th><th>Description</th></tr>
+        <tr><td>Tone</td><td>Formal, trustworthy, authoritative yet approachable</td></tr>
+        <tr><td>Voice</td><td>Professional, clear, warm — suitable for parents, students, staff</td></tr>
+        <tr><td>Feel</td><td>Clean, institutional, prestigious — not flashy or overly colourful</td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 2. COLOR PALETTE ==================== -->
+    <section class="section">
+      <span class="section-number">Section 02</span>
+      <h2>Color Palette</h2>
+
+      <p>White-based foundation with restrained <strong>navy blue</strong> and <strong>muted gold</strong> accents. Blue anchors structure; gold adds subtle refinement.</p>
+
+      <h3>Core Colors</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch__color" style="background:#FFFFFF; border-bottom: 1px solid #E5E5E5;"><span>#FFFFFF</span></div><div class="swatch__label"><strong>White</strong><em>Default page background</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#FAFAF7;"><span>#FAFAF7</span></div><div class="swatch__label"><strong>Warm Ivory</strong><em>Alternating section BG</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#F5F3EE;"><span>#F5F3EE</span></div><div class="swatch__label"><strong>Light Cream</strong><em>Notice board, sidebar</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#1E1E1E;"><span style="background:rgba(255,255,255,0.9);">#1E1E1E</span></div><div class="swatch__label"><strong>Charcoal</strong><em>Primary text</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#4A4A4A;"><span style="background:rgba(255,255,255,0.9);">#4A4A4A</span></div><div class="swatch__label"><strong>Slate Gray</strong><em>Subheadings, captions</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#6B7280;"><span style="background:rgba(255,255,255,0.9);">#6B7280</span></div><div class="swatch__label"><strong>Medium Gray</strong><em>Placeholders, timestamps</em></div></div>
+      </div>
+
+      <h3>Accent Colors</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch__color" style="background:#1B3A5C;"><span style="background:rgba(255,255,255,0.9);">#1B3A5C</span></div><div class="swatch__label"><strong>Institutional Blue</strong><em>Navbar, headings, primary CTA</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#142D47;"><span style="background:rgba(255,255,255,0.9);">#142D47</span></div><div class="swatch__label"><strong>Deep Navy</strong><em>Hover states, active items</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#C5A24D;"><span>#C5A24D</span></div><div class="swatch__label"><strong>Muted Gold</strong><em>Accent borders, highlights</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#F0E6C8;"><span>#F0E6C8</span></div><div class="swatch__label"><strong>Warm Gold Tint</strong><em>Badge BG, tag pills</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#C8D5E3;"><span>#C8D5E3</span></div><div class="swatch__label"><strong>Faded Blue</strong><em>Subtle dividers</em></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#E5E5E5;"><span>#E5E5E5</span></div><div class="swatch__label"><strong>Soft Gray</strong><em>Card borders, input outlines</em></div></div>
+      </div>
+
+      <h3>Semantic Colors</h3>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch__color" style="background:#1A7A4C;"><span style="background:rgba(255,255,255,0.9);">#1A7A4C</span></div><div class="swatch__label"><strong>Success — Forest Green</strong></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#D4880F;"><span>#D4880F</span></div><div class="swatch__label"><strong>Warning — Warm Amber</strong></div></div>
+        <div class="swatch"><div class="swatch__color" style="background:#B91C1C;"><span style="background:rgba(255,255,255,0.9);">#B91C1C</span></div><div class="swatch__label"><strong>Error — Deep Red</strong></div></div>
+      </div>
+
+      <div class="note note--blue">
+        <strong>Usage Rules:</strong> Background must always be white-family. Blue is for structure (navbar, headings, CTA). Gold is used sparingly (accent stripes, icon highlights, hover underlines). All pairings must meet WCAG 2.1 AA contrast ratios (4.5:1 minimum for body text).
+      </div>
+
+      <h3>CSS Custom Properties</h3>
+      <pre><code>:root {
+  /* Backgrounds */
+  --bg-white:       #FFFFFF;
+  --bg-ivory:       #FAFAF7;
+  --bg-cream:       #F5F3EE;
+
+  /* Text */
+  --text-primary:   #1E1E1E;
+  --text-secondary: #4A4A4A;
+  --text-tertiary:  #6B7280;
+
+  /* Accents */
+  --blue:           #1B3A5C;
+  --blue-hover:     #142D47;
+  --blue-light:     #C8D5E3;
+  --gold:           #C5A24D;
+  --gold-light:     #F0E6C8;
+
+  /* Semantic */
+  --success:        #1A7A4C;
+  --warning:        #D4880F;
+  --error:          #B91C1C;
+
+  /* Borders */
+  --border-light:   #E5E5E5;
+  --border-blue:    #C8D5E3;
+}</code></pre>
+    </section>
+
+    <!-- ==================== 3. TYPOGRAPHY ==================== -->
+    <section class="section">
+      <span class="section-number">Section 03</span>
+      <h2>Typography</h2>
+
+      <p>Serif headings for institutional authority + sans-serif body for modern screen readability. Bengali text uses the Noto Sans Bengali / SolaimanLipi stack.</p>
+
+      <h3>Font Stack</h3>
+      <table>
+        <tr><th>Role</th><th>Font</th><th>Weights</th><th>Purpose</th></tr>
+        <tr><td>Headings (EN)</td><td><strong>Source Serif 4</strong></td><td>600, 700</td><td>H1–H3 page/section titles</td></tr>
+        <tr><td>Body (EN)</td><td><strong>Inter</strong></td><td>400, 500, 600</td><td>Paragraphs, nav, buttons, labels</td></tr>
+        <tr><td>Bengali</td><td><strong>Noto Sans Bengali</strong></td><td>400–700</td><td>All Bengali text</td></tr>
+        <tr><td>Bengali Alt</td><td><strong>SolaimanLipi</strong></td><td>400</td><td>Fallback for complex conjuncts</td></tr>
+      </table>
+
+      <h3>Type Specimens</h3>
+
+      <div class="type-specimen">
+        <div class="type-specimen__label">H1 — Source Serif 4, 700, 2.5rem</div>
+        <div style="font-family:'Source Serif 4',serif; font-weight:700; font-size:2.5rem; color:var(--blue); line-height:1.2;">BPATC School &amp; College</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-specimen__label">H2 — Source Serif 4, 700, 2rem</div>
+        <div style="font-family:'Source Serif 4',serif; font-weight:700; font-size:2rem; line-height:1.25;">About Our Institution</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-specimen__label">H3 — Source Serif 4, 600, 1.5rem</div>
+        <div style="font-family:'Source Serif 4',serif; font-weight:600; font-size:1.5rem; line-height:1.3;">Selective Subjects</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-specimen__label">H4 — Inter, 600, 1.25rem</div>
+        <div style="font-weight:600; font-size:1.25rem; line-height:1.35;">Online Payment Services</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-specimen__label">Body — Inter, 400, 1rem</div>
+        <div style="font-size:1rem; line-height:1.75; max-width:600px;">BPATC School & College, situated within the surroundings of BPATC, is a prominent name in the education sector of the country. The institution was selected as the best institution in 1998.</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-specimen__label">Bengali — Noto Sans Bengali, 400, 1rem</div>
+        <div style="font-family:'Noto Sans Bengali',sans-serif; font-size:1rem; line-height:1.75;">বিপিএটিসি স্কুল এন্ড কলেজ, বাংলাদেশ লোক-প্রশাসন প্রশিক্ষণ কেন্দ্রের আওতাধীন একটি স্বনামধন্য শিক্ষা প্রতিষ্ঠান।</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-specimen__label">Caption — Inter, 500, 0.75rem</div>
+        <div style="font-weight:500; font-size:0.75rem; letter-spacing:0.02em; color:var(--text-tertiary);">EIIN: 108461 &nbsp;•&nbsp; College Code: 1953 &nbsp;•&nbsp; Last updated: July 2026</div>
+      </div>
+
+      <h3>Font Loading</h3>
+      <pre><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700
+  &amp;family=Inter:wght@400;500;600
+  &amp;family=Noto+Sans+Bengali:wght@400;500;600;700
+  &amp;display=swap" rel="stylesheet"&gt;</code></pre>
+    </section>
+
+    <!-- ==================== 4. SPACING ==================== -->
+    <section class="section">
+      <span class="section-number">Section 04</span>
+      <h2>Spacing &amp; Layout</h2>
+
+      <h3>Spacing Scale (4px base)</h3>
+      <table>
+        <tr><th>Token</th><th>Value</th><th>Usage</th></tr>
+        <tr><td><code>--sp-1</code></td><td>4px</td><td>Tight gaps (icon–label)</td></tr>
+        <tr><td><code>--sp-2</code></td><td>8px</td><td>Compact element padding</td></tr>
+        <tr><td><code>--sp-3</code></td><td>12px</td><td>Default inline spacing</td></tr>
+        <tr><td><code>--sp-4</code></td><td>16px</td><td>Standard component padding</td></tr>
+        <tr><td><code>--sp-5</code></td><td>24px</td><td>Card padding, section inner gaps</td></tr>
+        <tr><td><code>--sp-6</code></td><td>32px</td><td>Inter-component spacing</td></tr>
+        <tr><td><code>--sp-7</code></td><td>48px</td><td>Section padding (mobile)</td></tr>
+        <tr><td><code>--sp-8</code></td><td>64px</td><td>Section padding (desktop)</td></tr>
+        <tr><td><code>--sp-9</code></td><td>80px</td><td>Hero-level top/bottom padding</td></tr>
+      </table>
+
+      <h3>Grid System</h3>
+      <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Max content width</td><td>1200px</td></tr>
+        <tr><td>Columns</td><td>12-column CSS Grid</td></tr>
+        <tr><td>Column gap</td><td>24px (desktop) / 16px (mobile)</td></tr>
+        <tr><td>Side padding</td><td>24px (desktop) / 16px (mobile)</td></tr>
+      </table>
+
+      <h3>Breakpoints</h3>
+      <table>
+        <tr><th>Name</th><th>Width</th><th>Description</th></tr>
+        <tr><td>xs</td><td>&lt; 576px</td><td>Mobile portrait</td></tr>
+        <tr><td>sm</td><td>≥ 576px</td><td>Mobile landscape</td></tr>
+        <tr><td>md</td><td>≥ 768px</td><td>Tablet</td></tr>
+        <tr><td>lg</td><td>≥ 992px</td><td>Small desktop</td></tr>
+        <tr><td>xl</td><td>≥ 1200px</td><td>Desktop</td></tr>
+        <tr><td>xxl</td><td>≥ 1400px</td><td>Large desktop</td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 5. WIREFRAMES ==================== -->
+    <section class="section">
+      <span class="section-number">Section 05</span>
+      <h2>Page Layout Structure</h2>
+
+      <h3>Homepage Wireframe</h3>
+      <div class="wireframe">┌──────────────────────────────────────────────────────┐
+│  TOP BAR — EIIN, Email, Phone, Social               │
+│  BG: --blue  |  Text: white  |  Height: 36px        │
+├──────────────────────────────────────────────────────┤
+│  NAVBAR — Logo + Name (left), Nav Links (right)      │
+│  BG: white  |  Sticky  |  Gold underline on hover    │
+├──────────────────────────────────────────────────────┤
+│  NOTICE TICKER BAR                                   │
+│  BG: --blue  |  Gold bottom border                   │
+├──────────────────────────────────────────────────────┤
+│  HERO CAROUSEL (500px max)                           │
+│  Dark overlay · White caption · CTA button            │
+├──────────────────────────────────────────────────────┤
+│  QUICK LINKS BAR (4 icon-cards)                      │
+│  Payment | Result | Admission | Notice               │
+├──────────────────────────────────────────────────────┤
+│  ABOUT (8 cols)    │  NOTICE BOARD (4 cols)           │
+├──────────────────────────────────────────────────────┤
+│  ONLINE SERVICES — 3 cards                           │
+├──────────────────────────────────────────────────────┤
+│  PRINCIPAL'S MESSAGE — Photo + Quote                 │
+├──────────────────────────────────────────────────────┤
+│  STATS BAR — Students | Teachers | Years | Results   │
+├──────────────────────────────────────────────────────┤
+│  CONTACT — Form (left) + Info (right)                │
+├──────────────────────────────────────────────────────┤
+│  FOOTER — Dark navy, gold top border, 4 columns      │
+└──────────────────────────────────────────────────────┘</div>
+
+      <h3>Inner Page Layout</h3>
+      <div class="wireframe">┌──────────────────────────────────────────────────────┐
+│  TOP BAR + NAVBAR (same as homepage)                 │
+├──────────────────────────────────────────────────────┤
+│  PAGE HEADER BANNER — Blue BG, H1 + Breadcrumb       │
+├──────────────────────────────────────────────────────┤
+│  CONTENT (8 cols)  │  SIDEBAR (4 cols, optional)      │
+├──────────────────────────────────────────────────────┤
+│  FOOTER                                              │
+└──────────────────────────────────────────────────────┘</div>
+    </section>
+
+    <!-- ==================== 6. COMPONENTS ==================== -->
+    <section class="section">
+      <span class="section-number">Section 06</span>
+      <h2>Component Specifications</h2>
+
+      <!-- Navbar -->
+      <h3>Navigation Bar</h3>
+      <div class="nav-demo">
+        <div class="nav-demo__brand">
+          <span class="logo-circle">B</span>
+          BPATC School &amp; College
+        </div>
+        <ul class="nav-demo__links">
+          <li><a href="#" class="active">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Academics</a></li>
+          <li><a href="#">Staff</a></li>
+          <li><a href="#">Notice</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Height</td><td>72px (desktop) / 60px (mobile)</td></tr>
+        <tr><td>Background</td><td>White</td></tr>
+        <tr><td>Border</td><td>1px solid var(--border-light) bottom</td></tr>
+        <tr><td>Link font</td><td>Inter 500, 0.9375rem</td></tr>
+        <tr><td>Active/Hover</td><td>Blue text + 2px gold underline</td></tr>
+        <tr><td>Behaviour</td><td>Sticky. Shadow on scroll via JS.</td></tr>
+      </table>
+
+      <!-- Buttons -->
+      <h3>Buttons</h3>
+      <div class="demo-row">
+        <a href="#" class="btn-demo btn-primary-demo">Primary</a>
+        <a href="#" class="btn-demo btn-outline-demo">Outline</a>
+        <a href="#" class="btn-demo btn-secondary-demo">Secondary</a>
+        <a href="#" class="btn-demo btn-ghost-demo">Ghost</a>
+      </div>
+      <table>
+        <tr><th>Variant</th><th>Background</th><th>Text</th><th>Border</th><th>Hover</th></tr>
+        <tr><td>Primary</td><td>--blue</td><td>White</td><td>None</td><td>--blue-hover, lift -1px</td></tr>
+        <tr><td>Outline</td><td>Transparent</td><td>--blue</td><td>1.5px --blue</td><td>Fill --blue, text white</td></tr>
+        <tr><td>Secondary</td><td>--gold-light</td><td>--blue</td><td>None</td><td>Fill --gold, text white</td></tr>
+        <tr><td>Ghost</td><td>Transparent</td><td>--blue</td><td>None</td><td>BG --bg-cream</td></tr>
+      </table>
+
+      <!-- Cards -->
+      <h3>Cards</h3>
+      <div class="demo-row">
+        <div class="card-demo">
+          <div class="card-demo__title">Online Payment</div>
+          <div class="card-demo__text">100% Cashless fee collection via Sonali Payment Gateway, mobile banking, and internet banking.</div>
+          <a href="#" class="btn-demo btn-primary-demo" style="font-size:0.8rem; padding:8px 16px;">Learn More →</a>
+        </div>
+      </div>
+
+      <!-- Notice Ticker -->
+      <h3>Notice Ticker Bar</h3>
+      <div class="ticker-demo">
+        <div class="ticker-demo__inner">
+          🎓 Important Notice: HSC Examination 2026 seat plan published. &nbsp;&nbsp;&nbsp; 🎓 Admission open for School Section 2026. &nbsp;&nbsp;&nbsp; 🎓 Our Mission: "To Give Qualitative Education", "To Build Up Character", "To Develop Basic Human Skill."
+        </div>
+      </div>
+
+      <!-- Form Elements -->
+      <h3>Form Elements</h3>
+      <div style="max-width:400px;">
+        <label class="input-label-demo">Full Name</label>
+        <input type="text" class="input-demo" placeholder="Enter your name">
+        <label class="input-label-demo">Email Address</label>
+        <input type="email" class="input-demo" placeholder="you@example.com">
+        <label class="input-label-demo">Message</label>
+        <textarea class="input-demo" rows="3" placeholder="Write your message..." style="resize:vertical;"></textarea>
+        <a href="#" class="btn-demo btn-primary-demo" style="margin-top:8px;">Submit</a>
+      </div>
+      <br>
+
+      <!-- Stats Bar -->
+      <h3>Key Stats Counter Bar</h3>
+      <div class="stats-demo">
+        <div class="stats-demo__item">
+          <span class="stats-demo__number">800+</span>
+          <span class="stats-demo__label">Students</span>
+        </div>
+        <div class="stats-demo__item">
+          <span class="stats-demo__number">45+</span>
+          <span class="stats-demo__label">Teachers</span>
+        </div>
+        <div class="stats-demo__item">
+          <span class="stats-demo__number">38</span>
+          <span class="stats-demo__label">Years of Excellence</span>
+        </div>
+        <div class="stats-demo__item">
+          <span class="stats-demo__number">95%</span>
+          <span class="stats-demo__label">Pass Rate</span>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <h3>Footer</h3>
+      <div class="footer-demo">
+        <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:24px;">
+          <div>
+            <h4>BPATC School &amp; College</h4>
+            <p style="font-size:0.85rem; margin-bottom:8px;">Operated by Bangladesh Public Administration Training Centre. Committed to qualitative education since 1988.</p>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <p style="font-size:0.85rem;"><a href="#">About Us</a></p>
+            <p style="font-size:0.85rem;"><a href="#">Academics</a></p>
+            <p style="font-size:0.85rem;"><a href="#">Notice Board</a></p>
+          </div>
+          <div>
+            <h4>Contact</h4>
+            <p style="font-size:0.85rem;">Savar, Dhaka</p>
+            <p style="font-size:0.85rem;">bpatcsc@gmail.com</p>
+            <p style="font-size:0.85rem;">(+88) 02-7747146</p>
+          </div>
+        </div>
+        <div class="footer-demo__bottom">
+          © 2026 BPATC School &amp; College. All Rights Reserved.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. IMAGERY ==================== -->
+    <section class="section">
+      <span class="section-number">Section 07</span>
+      <h2>Imagery &amp; Iconography</h2>
+
+      <h3>Photography Guidelines</h3>
+      <table>
+        <tr><th>Guideline</th><th>Detail</th></tr>
+        <tr><td>Style</td><td>Authentic, well-lit, warm color grading</td></tr>
+        <tr><td>Subjects</td><td>Campus, classrooms, labs, students, events — real photos only</td></tr>
+        <tr><td>Aspect ratios</td><td>Hero: 16:9 · Cards: 3:2 · Thumbnails: 1:1</td></tr>
+        <tr><td>Hero overlay</td><td><code>linear-gradient(rgba(15,31,51,0.45), transparent)</code></td></tr>
+      </table>
+
+      <h3>Icons</h3>
+      <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Library</td><td>Lucide Icons (MIT license, consistent line style)</td></tr>
+        <tr><td>Stroke width</td><td>1.5px</td></tr>
+        <tr><td>Sizes</td><td>20px (inline), 24px (nav), 40px (feature blocks)</td></tr>
+        <tr><td>Primary color</td><td>var(--blue)</td></tr>
+        <tr><td>Highlight color</td><td>var(--gold)</td></tr>
+        <tr><td>Style</td><td>Line only — no filled icons in primary UI</td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 8. ANIMATIONS ==================== -->
+    <section class="section">
+      <span class="section-number">Section 08</span>
+      <h2>Micro-Interactions &amp; Animations</h2>
+
+      <div class="note note--gold">
+        <strong>Guiding principle:</strong> All animations must be subtle and purposeful — never gratuitous. Respect <code>prefers-reduced-motion</code>.
+      </div>
+
+      <table>
+        <tr><th>Element</th><th>Animation</th><th>Duration</th><th>Easing</th></tr>
+        <tr><td>Nav link hover</td><td>2px gold underline slides in from left</td><td>0.25s</td><td>ease-out</td></tr>
+        <tr><td>Button hover</td><td>Darken BG + translateY(-1px)</td><td>0.2s</td><td>ease</td></tr>
+        <tr><td>Card hover</td><td>translateY(-2px) + deeper shadow</td><td>0.2s</td><td>ease</td></tr>
+        <tr><td>Page load fade-in</td><td>Fade-in + slide up 12px on scroll</td><td>0.5s</td><td>ease-out</td></tr>
+        <tr><td>Stats counter</td><td>Count-up on scroll into view</td><td>1.5s</td><td>ease-out</td></tr>
+        <tr><td>Notice ticker</td><td>Continuous horizontal translateX</td><td>30s</td><td>linear</td></tr>
+        <tr><td>Modal entrance</td><td>Fade in + scale 0.95 → 1</td><td>0.3s</td><td>cubic-bezier</td></tr>
+        <tr><td>Dropdown menu</td><td>Fade in + slide down 8px</td><td>0.2s</td><td>ease-out</td></tr>
+      </table>
+
+      <h3>Reduced Motion</h3>
+      <pre><code>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}</code></pre>
+    </section>
+
+    <!-- ==================== 9. RESPONSIVE ==================== -->
+    <section class="section">
+      <span class="section-number">Section 09</span>
+      <h2>Responsive Behaviour</h2>
+
+      <table>
+        <tr><th>Component</th><th>Desktop (≥992px)</th><th>Tablet (768–991)</th><th>Mobile (&lt;768px)</th></tr>
+        <tr><td>Navbar</td><td>Horizontal links</td><td>Hamburger menu</td><td>Hamburger menu</td></tr>
+        <tr><td>Hero carousel</td><td>Height: 500px</td><td>350px</td><td>220px</td></tr>
+        <tr><td>About + Notice</td><td>2-column (8:4)</td><td>2-column (7:5)</td><td>Stacked</td></tr>
+        <tr><td>Service cards</td><td>3 per row</td><td>2 per row</td><td>1 per row</td></tr>
+        <tr><td>Footer</td><td>4 columns</td><td>2 columns</td><td>1 column</td></tr>
+        <tr><td>Stats bar</td><td>4 in row</td><td>2×2 grid</td><td>2×2 grid</td></tr>
+        <tr><td>Top info bar</td><td>Visible</td><td>Hidden</td><td>Hidden</td></tr>
+      </table>
+
+      <div class="note note--green">
+        <strong>Touch targets:</strong> Minimum tap target size is 44×44px (WCAG). Dropdown items should be at least 48px tall on mobile.
+      </div>
+    </section>
+
+    <!-- ==================== 10. ACCESSIBILITY ==================== -->
+    <section class="section">
+      <span class="section-number">Section 10</span>
+      <h2>Accessibility Requirements</h2>
+
+      <table>
+        <tr><th>Requirement</th><th>Standard</th></tr>
+        <tr><td>Compliance target</td><td>WCAG 2.1 Level AA</td></tr>
+        <tr><td>Body text contrast</td><td>≥ 4.5:1</td></tr>
+        <tr><td>Large text contrast</td><td>≥ 3:1</td></tr>
+        <tr><td>Focus indicators</td><td>2px solid var(--blue) outline, 2px offset</td></tr>
+        <tr><td>Skip navigation</td><td>Hidden "Skip to main content" link, visible on focus</td></tr>
+        <tr><td>Alt text</td><td>All images must have descriptive alt attributes</td></tr>
+        <tr><td>ARIA landmarks</td><td>&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;footer&gt;</td></tr>
+        <tr><td>Language attribute</td><td>lang="bn" on &lt;html&gt;, lang="en" on English blocks</td></tr>
+        <tr><td>Keyboard navigation</td><td>Full tab order, Enter/Space activation</td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 11. SEO ==================== -->
+    <section class="section">
+      <span class="section-number">Section 11</span>
+      <h2>SEO Checklist</h2>
+
+      <ul class="checklist">
+        <li>Unique <code>&lt;title&gt;</code> per page: "Page Name | BPATC School &amp; College"</li>
+        <li>Meta description (120–160 chars) on every page</li>
+        <li>Single <code>&lt;h1&gt;</code> per page</li>
+        <li>Proper heading hierarchy (h1 → h2 → h3, no skipping)</li>
+        <li>Semantic HTML5 (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>)</li>
+        <li>Descriptive <code>alt</code> on all <code>&lt;img&gt;</code> tags</li>
+        <li>Open Graph tags (og:title, og:description, og:image)</li>
+        <li>Structured data (EducationalOrganization schema)</li>
+        <li>Lazy-load images below fold, compress assets</li>
+        <li>Canonical URLs on all pages</li>
+        <li>Mobile-friendly (responsive validated)</li>
+        <li>XML Sitemap and robots.txt</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 12. PAGE INVENTORY ==================== -->
+    <section class="section">
+      <span class="section-number">Section 12</span>
+      <h2>Page Inventory</h2>
+
+      <table>
+        <tr><th>Page</th><th>URL Pattern</th><th>Priority</th></tr>
+        <tr><td>Homepage</td><td>/</td><td>P0</td></tr>
+        <tr><td>About Us</td><td>/about</td><td>P0</td></tr>
+        <tr><td>Mission &amp; Vision</td><td>/about/mission-vision</td><td>P1</td></tr>
+        <tr><td>Principal's Message</td><td>/about/principal</td><td>P1</td></tr>
+        <tr><td>Governing Body</td><td>/about/governing-body</td><td>P1</td></tr>
+        <tr><td>Features</td><td>/academics/features</td><td>P1</td></tr>
+        <tr><td>Rules &amp; Regulation</td><td>/academics/rules</td><td>P2</td></tr>
+        <tr><td>Selective Subjects</td><td>/academics/subjects</td><td>P2</td></tr>
+        <tr><td>College Dress</td><td>/academics/dress</td><td>P2</td></tr>
+        <tr><td>Teaching Process</td><td>/academics/teaching</td><td>P2</td></tr>
+        <tr><td>Examination Process</td><td>/academics/examination</td><td>P2</td></tr>
+        <tr><td>Library</td><td>/facilities/library</td><td>P2</td></tr>
+        <tr><td>Laboratory</td><td>/facilities/laboratory</td><td>P2</td></tr>
+        <tr><td>Transportation</td><td>/facilities/transport</td><td>P2</td></tr>
+        <tr><td>Teachers (College)</td><td>/staff/college</td><td>P1</td></tr>
+        <tr><td>Teachers (School)</td><td>/staff/school</td><td>P1</td></tr>
+        <tr><td>Office Staff</td><td>/staff/office</td><td>P2</td></tr>
+        <tr><td>Notice Board</td><td>/notice</td><td>P0</td></tr>
+        <tr><td>Contact</td><td>/contact</td><td>P0</td></tr>
+        <tr><td>Downloads</td><td>/downloads</td><td>P1</td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 13. TECH ==================== -->
+    <section class="section">
+      <span class="section-number">Section 13</span>
+      <h2>Technology Notes</h2>
+
+      <table>
+        <tr><th>Concern</th><th>Recommendation</th></tr>
+        <tr><td>CSS Framework</td><td>Vanilla CSS (or Bootstrap 5.3 for rapid development)</td></tr>
+        <tr><td>Icons</td><td>Lucide Icons (CDN or bundled SVG)</td></tr>
+        <tr><td>Fonts</td><td>Google Fonts (preconnect, swap display)</td></tr>
+        <tr><td>JS</td><td>Vanilla JS; minimal jQuery if Bootstrap 5</td></tr>
+        <tr><td>Bengali fonts</td><td>Noto Sans Bengali (Google) + SolaimanLipi (CDN)</td></tr>
+        <tr><td>Images</td><td>WebP with &lt;picture&gt; fallbacks; lazy loading</td></tr>
+        <tr><td>Build tool</td><td>Optional — Vite if using a build step</td></tr>
+      </table>
+    </section>
+
+    <!-- ==================== 14. PRINCIPLES ==================== -->
+    <section class="section">
+      <span class="section-number">Section 14</span>
+      <h2>Design Principles Summary</h2>
+
+      <ol style="padding-left:20px; font-size:0.95rem;">
+        <li style="margin-bottom:12px;"><strong>White-first, content-forward</strong> — The background is always white or warm ivory. Content breathes.</li>
+        <li style="margin-bottom:12px;"><strong>Blue for structure, gold for grace</strong> — Blue anchors the hierarchy; gold adds subtle refinement.</li>
+        <li style="margin-bottom:12px;"><strong>Formal but not cold</strong> — Serif headings lend authority; Inter body text keeps things modern.</li>
+        <li style="margin-bottom:12px;"><strong>Restrained motion</strong> — Every animation has a purpose. Nothing bounces or blinks aggressively.</li>
+        <li style="margin-bottom:12px;"><strong>Bengali-first, bilingual-ready</strong> — Typography accommodates Bengali and English seamlessly.</li>
+        <li style="margin-bottom:12px;"><strong>Accessible by default</strong> — Contrast, focus states, semantic HTML, and keyboard navigation are non-negotiable.</li>
+      </ol>
+    </section>
+
+    <!-- ==================== END ==================== -->
+    <footer style="text-align:center; padding:32px 0; color:var(--text-tertiary); font-size:0.85rem;">
+      <p>End of Design System — v1.0</p>
+      <p style="font-size:0.75rem;">BPATC School &amp; College, Savar, Dhaka</p>
+    </footer>
+
+  </div>
+</body>
+</html>
